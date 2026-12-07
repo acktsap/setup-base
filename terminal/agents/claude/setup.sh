@@ -11,9 +11,10 @@ while [ -h "$SOURCE" ]; do
 done
 SCRIPT_HOME="$( cd -P "$( dirname "$SOURCE" )" >/dev/null && pwd )"
 
+AGENTS_HOME="$( cd -P "${SCRIPT_HOME}/.." >/dev/null && pwd )"
 
-. $SCRIPT_HOME/../common
-. $SCRIPT_HOME/skill-exclusions.sh
+. $SCRIPT_HOME/../../common
+. $AGENTS_HOME/skill-exclusions.sh
 
 function main() {
   local claude_home="${HOME}/.claude"
@@ -45,12 +46,12 @@ function main() {
   fi
 
   # Link skills individually
-  if [[ -d "${SCRIPT_HOME}/skills" ]]; then
+  if [[ -d "${AGENTS_HOME}/skills" ]]; then
     if [[ ! -d "${claude_home}/skills" ]]; then
       echo "-- Creating ${claude_home}/skills"
       mkdir -p "${claude_home}/skills"
     fi
-    for item in "${SCRIPT_HOME}/skills"/*; do
+    for item in "${AGENTS_HOME}/skills"/*; do
       [[ -e "${item}" ]] || continue
       local name=$(basename "${item}")
       is_excluded_skill "${name}" && continue
@@ -72,9 +73,9 @@ function main() {
   fi
 
   # Append @import for shared agent guidance
-  if [[ -f "${SCRIPT_HOME}/AGENTS.global.md" ]]; then
+  if [[ -f "${AGENTS_HOME}/AGENTS.global.md" ]]; then
     local claude_md="${claude_home}/CLAUDE.md"
-    local import_line="@${SCRIPT_HOME}/AGENTS.global.md"
+    local import_line="@${AGENTS_HOME}/AGENTS.global.md"
     if [[ ! -f "${claude_md}" ]]; then
       echo "-- Creating ${claude_md} with import"
       echo "${import_line}" > "${claude_md}"
@@ -100,6 +101,3 @@ function main() {
 }
 
 main "$@"
-
-echo "-- Applying to codex env.."
-"${SCRIPT_HOME}/apply-to-codex.sh"

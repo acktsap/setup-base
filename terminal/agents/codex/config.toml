@@ -1,0 +1,7 @@
+# Merged into ~/.codex/config.toml by setup.sh, not linked: Codex writes its own
+# state (hooks.state, projects.*.trust_level) into that file. Top-level keys only.
+
+# "Approve for me" in /permissions: a reviewer agent decides approval requests.
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+approvals_reviewer = "auto_review"

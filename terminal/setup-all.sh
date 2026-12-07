@@ -15,7 +15,7 @@ SCRIPT_HOME="$( cd -P "$( dirname "$SOURCE" )" >/dev/null && pwd )"
 . $SCRIPT_HOME/common
 
 function main() {
-  readonly local directories=$(find * -type d)
+  readonly local directories=$(find * -maxdepth 0 -type d)
 
   echo "Install path: $INSTALL_PATH"
 
