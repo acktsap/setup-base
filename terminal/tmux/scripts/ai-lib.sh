@@ -12,11 +12,16 @@ pane_recent_content() {
     | tail -"$CAPTURE_LINES" || true
 }
 
-pane_has_ai() {
-  local pid commands
+pane_commands() {
+  local pid
   pid=$(tmux display-message -p -t "$1" '#{pane_pid}' 2>/dev/null) || return 1
   [[ -z "$pid" ]] && return 1
-  commands=$(ps -eo pid,ppid,comm 2>/dev/null | awk -v pid="$pid" '$1 == pid || $2 == pid {print $3}' || true)
+  ps -eo pid,ppid,comm 2>/dev/null | awk -v pid="$pid" '$1 == pid || $2 == pid {print $3}'
+}
+
+pane_has_ai() {
+  local commands
+  commands=$(pane_commands "$1") || return 1
   grep -qiE "$AI_PATTERN" <<< "$commands"
 }
 

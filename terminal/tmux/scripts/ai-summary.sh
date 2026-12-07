@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Show only windows whose current pane content is visibly waiting for input.
 
 set -euo pipefail
 
@@ -11,6 +10,16 @@ while [[ -h "$SOURCE" ]]; do
 done
 SCRIPT_DIR="$(cd -P "$(dirname "$SOURCE")" >/dev/null && pwd)"
 . "$SCRIPT_DIR/ai-lib.sh"
+
+if [[ "$#" == 2 && "$1" == "--usage" ]]; then
+  commands=$(pane_commands "$2") || exit 0
+  case "$(awk 'tolower($0) ~ /codex/ { print "codex"; exit }
+               tolower($0) ~ /claude/ { print "claude"; exit }' <<< "$commands")" in
+    codex) exec bash "$SCRIPT_DIR/ai-usage.sh" codex ;;
+    claude) tmux capture-pane -p -J -t "$2" 2>/dev/null | bash "$SCRIPT_DIR/ai-usage.sh" claude ;;
+  esac
+  exit 0
+fi
 
 current_session_id() {
   local session=""
