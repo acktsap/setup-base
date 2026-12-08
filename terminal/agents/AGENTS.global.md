@@ -1,3 +1,7 @@
+## Response Language
+
+- Write all user-facing responses, including progress updates, in Korean by default. Use a different language if the user requests it.
+
 ## Editing
 
 - Before every edit to a file, re-read it first (even if read earlier in the turn). I edit files concurrently in an IDE, so the in-context version may be stale and the file on disk may have changed without notice. Do not rely on an earlier read or on a "file state is current" note.
