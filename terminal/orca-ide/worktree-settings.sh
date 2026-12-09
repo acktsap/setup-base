@@ -21,7 +21,7 @@ const settings = data.settings ?? (data.settings = {});
 const oldPath = settings.workspaceDir;
 const oldNestWorkspaces = settings.nestWorkspaces;
 const nextPath = ".worktree";
-const nextNestWorkspaces = false;
+const nextNestWorkspaces = true;
 const nextSkipCloseTerminalWithRunningProcessConfirm = false;
 const history = Array.isArray(settings.workspaceDirHistory) ? settings.workspaceDirHistory : [];
 
